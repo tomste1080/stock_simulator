@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class OrderExecutor {
@@ -30,6 +31,9 @@ public class OrderExecutor {
         executeTrade(order.getOrderType(), order.getUser().getId(), tradeDto);
         order.setExecutedAt(LocalDateTime.now());
         order.setOrderStatus(OrderStatus.EXECUTED);
+        if (order.getOrderType() != OrderType.LIMIT_BUY) {
+            cancelSiblingsSellOrders(order);
+        }
     }
 
     private Order getOrder(Long orderId) {
@@ -56,6 +60,18 @@ public class OrderExecutor {
         Order order = getOrder(orderId);
         if (order.getOrderStatus() == OrderStatus.ACTIVE) {
             order.setOrderStatus(OrderStatus.FAILED);
+        }
+    }
+
+    private void cancelSiblingsSellOrders(Order executedOrder) {
+        List<Order> siblings = orderRepository.findByUser_IdAndAsset_IdAndOrderStatusAndOrderTypeIn(
+                executedOrder.getUser().getId(),
+                executedOrder.getAsset().getId(),
+                executedOrder.getOrderStatus(),
+                List.of(OrderType.STOP_LOSS, OrderType.TAKE_PROFIT)
+        );
+        for (Order sibling: siblings) {
+            sibling.setOrderStatus(OrderStatus.CANCELLED);
         }
     }
 }
