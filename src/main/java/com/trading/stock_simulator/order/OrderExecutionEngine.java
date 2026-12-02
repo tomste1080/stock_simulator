@@ -37,7 +37,7 @@ public class OrderExecutionEngine {
         }
     }
 
-    private boolean shouldExecute(Order order, BigDecimal price) {
+    boolean shouldExecute(Order order, BigDecimal price) {
         return switch (order.getOrderType()) {
             case STOP_LOSS, LIMIT_BUY -> price.compareTo(order.getTriggerPrice()) <= 0;
             case TAKE_PROFIT -> price.compareTo(order.getTriggerPrice()) >= 0;
