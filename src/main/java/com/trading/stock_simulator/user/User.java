@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -28,8 +29,10 @@ public class User {
     private String password;
     @Column(name = "cash_balance")
     private BigDecimal cashBalance;
+    @Version
     private Long version;
     @Column(name = "created_at")
+    @CreationTimestamp
     private LocalDateTime createdAt;
     @OneToMany(mappedBy = "user")
     private List<Transaction> transactions = new ArrayList<>();
