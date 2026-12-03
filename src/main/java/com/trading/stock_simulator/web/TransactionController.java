@@ -12,10 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/users/{userId}/transactions")
-public class TransactionalController {
+public class TransactionController {
     private final TransactionService transactionService;
 
-    public TransactionalController(TransactionService transactionService) {
+    public TransactionController(TransactionService transactionService) {
         this.transactionService = transactionService;
     }
 
