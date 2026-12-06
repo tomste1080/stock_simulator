@@ -72,11 +72,11 @@
                             <thead>
                             <tr>
                                 <th class="symbol-cell" scope="col">Symbol</th>
-                                <th class="quantity-cell" scope="col">Ilość</th>
-                                <th class="average-price-cell" scope="col">Śr. cena</th>
-                                <th class="price-cell">Cena</th>
-                                <th class="total-price-cell">Wartość</th>
-                                <th class="profit-cell">Zysk/Strata</th>
+                                <th class="quantity-cell text-end" scope="col">Ilość</th>
+                                <th class="average-price-cell text-end" scope="col">Śr. cena</th>
+                                <th class="price-cell text-end">Cena</th>
+                                <th class="total-price-cell text-end">Wartość</th>
+                                <th class="profit-cell text-end">Zysk/Strata</th>
                             </tr>
                             </thead>
                             <tbody id="holdings-body">
@@ -98,9 +98,9 @@
                                 <th class="symbol-cell" scope="col">Symbol</th>
                                 <th class="type-cell" scope="col">Typ</th>
                                 <th class="status-cell" scope="col">Status</th>
-                                <th class="trigger-price-cell" scope="col">Próg</th>
-                                <th class="quantity-cell" scope="col">Ilość</th>
-                                <th class="executed-cell" scope="col">Wykonane</th>
+                                <th class="trigger-price-cell text-end" scope="col">Próg</th>
+                                <th class="quantity-cell text-end" scope="col">Ilość</th>
+                                <th class="executed-cell text-end" scope="col">Wykonane</th>
                             </tr>
                             </thead>
                             <tbody id="orders-body">
@@ -286,7 +286,7 @@
             <td><span class="badge ${statusBadges[o.orderStatus]}">${o.orderStatus}</span></td>
             <td class="text-end">${formatPrice(o.triggerPrice)}</td>
             <td class="text-end">${formatQuantity(o.quantity)}</td>
-            <td>${formatTime(o.executedAt)}</td>
+            <td class="text-end">${formatTime(o.executedAt)}</td>
         </tr>
     `).join('');
         }
