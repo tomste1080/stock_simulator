@@ -2,6 +2,7 @@ package com.trading.stock_simulator.user;
 
 import com.trading.stock_simulator.exception.NotMatchPasswordException;
 import com.trading.stock_simulator.exception.EmailAlreadyExistException;
+import com.trading.stock_simulator.exception.ResourceNotFoundException;
 import com.trading.stock_simulator.exception.UsernameAlreadyExistException;
 import com.trading.stock_simulator.user.dto.RegisterUserDto;
 import com.trading.stock_simulator.user.dto.UserDto;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class UserService {
@@ -47,5 +49,18 @@ public class UserService {
         user.setCashBalance(cashBalance);
         userRepository.save(user);
         return UserDtoMapper.toDto(user);
+    }
+
+    public List<UserDto> getAllUsers() {
+        return userRepository.findAll()
+                .stream()
+                .map(UserDtoMapper::toDto)
+                .toList();
+    }
+
+    public UserDto getUserById(Long id) {
+        return userRepository.findById(id)
+                .map(UserDtoMapper::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("User with ID: " + id + " not found"));
     }
 }

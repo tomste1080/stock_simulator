@@ -65,6 +65,46 @@
             <div class="col-md-12 mt-3">
                 <div class="card shadow-sm">
                     <div class="card-body">
+                        <div class="row g-2">
+                            <div class="col-md-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="text-muted small">Użytkownik</div>
+                                        <div id="username" class="fs-3 fw-semibold"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="text-muted small">Gotówka</div>
+                                        <div id="cash" class="fs-3 fw-semibold"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="text-muted small">Portfel</div>
+                                        <div id="portfolio" class="fs-3 fw-semibold"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="text-muted small">Razem</div>
+                                        <div id="total" class="fs-3 fw-semibold"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
                         <div class="card-title">
                             <h5>Portfel</h5>
                         </div>
@@ -232,6 +272,29 @@
             return value ? new Date(value).toLocaleTimeString('pl-PL') : '—';
         }
 
+        async function loadUserSummary() {
+            const userId = getUserId();
+
+            const userResponse = await fetch(`/api/users/${userId}`);
+            if (!userResponse.ok) {
+                ['summary-username', 'summary-cash', 'summary-portfolio', 'summary-total']
+                    .forEach(id => document.getElementById(id).textContent = '—');
+                return;
+            }
+            const user = await userResponse.json();
+
+            const holdingsResponse = await fetch(`/api/users/${userId}/holdings`);
+            const holdings = holdingsResponse.ok ? await holdingsResponse.json() : [];
+
+            const portfolioValue = holdings.reduce((sum, h) => sum + h.currentValue, 0);
+            const total = user.cashBalance + portfolioValue;
+
+            document.getElementById('username').textContent = user.username;
+            document.getElementById('cash').textContent = formatPrice(user.cashBalance);
+            document.getElementById('portfolio').textContent = formatPrice(portfolioValue);
+            document.getElementById('total').textContent = formatPrice(total);
+        }
+
         async function loadHoldings() {
             const tbody = document.getElementById('holdings-body');
             const response = await fetch(`/api/users/${getUserId()}/holdings`);
@@ -294,6 +357,7 @@
         function refreshUserData() {
             loadHoldings();
             loadOrders();
+            loadUserSummary();
         }
 
         refreshUserData();

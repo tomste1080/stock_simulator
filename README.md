@@ -171,6 +171,7 @@ Content-Type: application/json
 | `POST` | `/api/users/{userId}/orders` | Złożenie zlecenia warunkowego |
 | `GET` | `/api/users/{userId}/orders` | Lista zleceń |
 | `POST` | `/api/users/{userId}/orders/{orderId}/cancel` | Anulowanie aktywnego zlecenia |
+| `GET` | `/api/users/{userId}` | Dane użytkownika z saldem |
 
 ## Testy
 
